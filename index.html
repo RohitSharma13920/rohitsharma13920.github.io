@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit Sharma — AI Systems & Cybersecurity Engineer</title>
+    <meta name="description" content="Production Machine Learning, RAG Pipelines, Cybersecurity Toolkits, and 3D Interactive Web Engineering.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Premium Editorial Serif + Clean Sans + Mono Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Instrument Serif"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"Fira Code"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #F8F8F5;
+            --bg-secondary: #F1F0EB;
+            --bg-card: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.95);
+            --text-primary: #111111;
+            --text-secondary: #68686E;
+            --border-subtle: #E4E3DE;
+            --accent-solid: #111111;
+            --accent-text: #FFFFFF;
+            --dot-color: rgba(17, 17, 17, 0.08);
+        }
+
+        html.dark {
+            --bg-primary: #090A0D;
+            --bg-secondary: #101218;
+            --bg-card: #13161F;
+            --glass-bg: rgba(20, 23, 32, 0.76);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --text-primary: #F5F5F7;
+            --text-secondary: #9898A0;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --accent-solid: #FFFFFF;
+            --accent-text: #090A0D;
+            --dot-color: rgba(255, 255, 255, 0.07);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            margin: 0;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .editorial-grid {
+            background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .section-alt {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background-color 0.35s ease;
+        }
+
+        .frosted-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease, border-color 0.35s ease;
+        }
+        .frosted-glass:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .clean-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .clean-card:hover {
+            border-color: var(--text-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.18);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-solid);
+            color: var(--accent-text);
+            transition: all 0.25s ease;
+        }
+        .btn-primary:hover {
+            opacity: 0.88;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.25s ease;
+        }
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+        }
+
+        .text-muted { color: var(--text-secondary); }
+        .border-theme { border-color: var(--border-subtle); }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .float-a { animation: floatSlow 5s ease-in-out infinite; }
+        .float-b { animation: floatSlow 6s ease-in-out infinite 1s; }
+        .float-c { animation: floatSlow 5.5s ease-in-out infinite 2s; }
+        .spin-badge { animation: spinSlow 20s linear infinite; }
+
+        .orbit-stage { perspective: 1200px; }
+        #orbit-ring {
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+        }
+    </style>
+</head>
+<body class="editorial-grid font-sans antialiased">
+
+    <!-- Toast Notification -->
+    <div id="share-toast" class="fixed top-6 right-6 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-5 py-2.5 rounded-full btn-primary text-xs font-semibold flex items-center gap-2.5 shadow-xl">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Portfolio link copied to clipboard</span>
+        </div>
+    </div>
+
+    <!-- Floating AI Brief Button -->
+    <button onclick="toggleAIBrief()" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full btn-primary text-xs font-semibold shadow-2xl flex items-center gap-2">
+        <span>✦</span>
+        <span>Ask AI Assistant</span>
+    </button>
+
+    <!-- AI Assistant Modal -->
+    <div id="ai-brief-modal" class="hidden fixed bottom-20 right-6 z-50 w-[92vw] max-w-sm clean-card rounded-3xl overflow-hidden flex-col shadow-2xl">
+        <div class="px-5 py-3.5 flex items-center justify-between border-b border-theme">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="font-bold text-xs">Rohit's Portfolio Assistant</span>
+            </div>
+            <button onclick="toggleAIBrief()" class="text-muted hover:opacity-75 text-xs"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="ai-chat-body" class="p-4 h-60 overflow-y-auto space-y-3 text-xs">
+            <div class="p-3 rounded-2xl section-alt text-muted leading-relaxed">
+                Ask me about Rohit's **AI & RAG systems**, **Cybersecurity toolkits (ARCANUM)**, **Workflow Automation**, or **3D Web projects**.
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+                <button onclick="quickAsk('flagships')" class="px-3 py-1.5 rounded-full btn-secondary text-[11px] font-medium">Top Systems</button>
+                <button onclick="quickAsk('security')" class="px-3 py-1.5 rounded-full btn-secondary text-[11px] font-medium">Security Tools</button>
+                <button onclick="quickAsk('stack')" class="px-3 py-1.5 rounded-full btn-secondary text-[11px] font-medium">Tech Stack</button>
+            </div>
+        </div>
+        <form onsubmit="submitAIQuestion(event)" class="p-3 border-t border-theme flex gap-2">
+            <input type="text" id="ai-input" placeholder="Ask a question..." class="flex-1 bg-transparent border border-theme rounded-full px-3.5 py-2 text-xs focus:outline-none">
+            <button type="submit" class="px-4 py-2 rounded-full btn-primary text-xs font-semibold">Ask</button>
+        </form>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- TOP MINIMAL FLOATING NAVBAR WITH LIGHT/DARK THEME TOGGLE       -->
+    <!-- ============================================================== -->
+    <header class="sticky top-0 z-40 px-4 sm:px-8 pt-5 pb-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-2 font-bold text-lg tracking-tight">
+                <span class="text-xl">✦</span>
+                <span>Rohit<span class="font-normal text-muted">.dev</span></span>
+            </a>
+
+            <!-- Center Frosted Pill Navigation -->
+            <nav class="hidden md:flex items-center gap-1 p-1.5 rounded-full frosted-glass text-xs font-medium text-muted">
+                <a href="#capabilities" class="px-4 py-2 rounded-full hover:opacity-80 transition">Expertise</a>
+                <a href="#flagships" class="px-4 py-2 rounded-full hover:opacity-80 transition">Systems</a>
+                <a href="#project-vault" class="px-4 py-2 rounded-full btn-primary font-semibold shadow-sm transition">Projects (16+)</a>
+                <a href="#neural-lab" class="px-4 py-2 rounded-full hover:opacity-80 transition">Live Lab</a>
+                <a href="#terminal" class="px-4 py-2 rounded-full hover:opacity-80 transition">Shell</a>
+            </nav>
+
+            <!-- Right Actions: Theme Switcher + Share + GitHub -->
+            <div class="flex items-center gap-2">
+                <!-- Light / Dark Mode Switcher -->
+                <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Light and Dark Theme"
+                    class="px-3.5 py-2.5 rounded-full btn-secondary text-xs font-semibold inline-flex items-center gap-2 shadow-sm">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                    <span id="theme-label" class="hidden sm:inline">Dark</span>
+                </button>
+
+                <button onclick="copyPortfolioLink()" class="hidden sm:inline-flex px-4 py-2.5 rounded-full btn-secondary text-xs font-semibold">
+                    Share
+                </button>
+
+                <a href="https://github.com/RohitSharma13920" target="_blank" class="px-5 py-2.5 rounded-full btn-primary text-xs font-semibold inline-flex items-center gap-1.5 shadow-md">
+                    <span>GitHub</span>
+                    <span class="text-[10px]">↗</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================== -->
+    <!-- HERO SECTION: EDITORIAL SERIF + 3D ORBITING GLASS CARDS        -->
+    <!-- ============================================================== -->
+    <section id="hero" class="relative pt-10 pb-20 px-4 sm:px-8 overflow-hidden">
+        <div class="max-w-6xl mx-auto relative">
+
+            <!-- Rotating Circular Stamp -->
+            <div class="hidden lg:flex absolute right-6 top-4 w-24 h-24 items-center justify-center opacity-75">
+                <svg viewBox="0 0 100 100" class="w-full h-full spin-badge">
+                    <defs>
+                        <path id="circlePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                    </defs>
+                    <text font-size="9.5" font-weight="600" letter-spacing="2.2" fill="currentColor">
+                        <textPath href="#circlePath">AI SYSTEMS • SECURITY • 3D WEB •</textPath>
+                    </text>
+                </svg>
+                <span class="absolute text-sm">✦</span>
+            </div>
+
+            <!-- Left Floating Glass Card -->
+            <div class="hidden xl:block absolute left-2 top-36 w-52 frosted-glass rounded-3xl p-5 float-a z-20">
+                <div class="w-8 h-8 rounded-full section-alt flex items-center justify-center text-xs mb-3">
+                    <i class="fas fa-wave-square"></i>
+                </div>
+                <h4 class="font-bold text-sm leading-snug">Sub-15ms AI<br>Pipelines</h4>
+                <p class="text-[11px] text-muted mt-1.5 leading-relaxed">Async FastAPI + 50k sparse vector inference.</p>
+            </div>
+
+            <!-- Right Floating Glass Card -->
+            <div class="hidden xl:block absolute right-2 top-52 w-52 frosted-glass rounded-3xl p-5 float-b z-20">
+                <div class="flex -space-x-2 mb-3">
+                    <span class="w-7 h-7 rounded-full btn-primary text-[10px] font-bold flex items-center justify-center">AI</span>
+                    <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center">ML</span>
+                    <span class="w-7 h-7 rounded-full bg-zinc-700 text-white text-[10px] font-bold flex items-center justify-center">SEC</span>
+                </div>
+                <h4 class="font-bold text-sm leading-snug">20+ Production<br>Repositories</h4>
+                <p class="text-[11px] text-muted mt-1.5 leading-relaxed">Open-source AI, Security & Web engines.</p>
+            </div>
+
+            <!-- Center Editorial Headline & CTA -->
+            <div class="text-center max-w-3xl mx-auto space-y-6 relative z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full btn-secondary text-xs font-medium shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    Rohit Sharma — AI Systems & Cybersecurity Engineer
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-7xl lg:text-[84px] leading-[0.95] tracking-tight">
+                    A clearer architecture <br>
+                    for <span class="italic font-normal">intelligent</span> systems.
+                </h1>
+
+                <p class="text-muted text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                    Designing production RAG pipelines, visual AI workflow builders, offensive security toolkits, and interactive 3D web experiences.
+                </p>
+
+                <!-- Pill CTA Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <a href="#project-vault" class="px-7 py-3.5 rounded-full btn-primary text-xs sm:text-sm font-semibold inline-flex items-center gap-2.5 shadow-lg">
+                        <span>Explore Project Vault</span>
+                        <span>→</span>
+                    </a>
+                    <a href="#neural-lab" class="px-6 py-3.5 rounded-full btn-secondary text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full btn-primary text-[9px] flex items-center justify-center">▶</span>
+                        <span>Test Live AI Lab</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CENTERPIECE: 3D INTERACTIVE ORBIT STAGE WITH FLOATING GLASS CARDS -->
+            <div class="orbit-stage mt-12 relative max-w-4xl mx-auto h-[340px] sm:h-[380px] flex items-center justify-center">
+                
+                <!-- 3D WebGL Subtle Wireframe Torus Canvas -->
+                <canvas id="ambient-3d-sphere" class="w-full h-full pointer-events-none"></canvas>
+
+                <!-- Orbiting Frosted Glass Cards -->
+                <div id="orbit-ring" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    
+                    <!-- Center Core Monolith -->
+                    <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-zinc-950 dark:bg-zinc-900 text-white flex flex-col items-center justify-center shadow-2xl border border-white/15 z-10 pointer-events-auto">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">System Core</span>
+                        <span class="font-serif text-3xl sm:text-4xl mt-1">RS // 26</span>
+                        <span class="mt-2 px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-mono text-emerald-400">91.5% Precision</span>
+                    </div>
+
+                    <!-- Orbit Card 1: RAG Engine -->
+                    <div class="pointer-events-auto absolute top-4 left-4 sm:left-16 frosted-glass rounded-2xl p-4 w-44 sm:w-52 float-a z-20">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="w-5 h-5 rounded-md bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-[10px] font-bold">✦</span>
+                            <span class="font-bold text-xs">RAG Engine</span>
+                        </div>
+                        <p class="text-[11px] text-muted">LangChain + FAISS + Gemini vector retrieval.</p>
+                    </div>
+
+                    <!-- Orbit Card 2: ARCANUM Sec -->
+                    <div class="pointer-events-auto absolute bottom-6 left-6 sm:left-20 frosted-glass rounded-2xl p-4 w-44 sm:w-52 float-c z-20">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="w-5 h-5 rounded-md bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center text-[10px] font-bold"><i class="fas fa-shield-alt"></i></span>
+                            <span class="font-bold text-xs">ARCANUM Sec</span>
+                        </div>
+                        <p class="text-[11px] text-muted">Cryptographic, JWT & password entropy suite.</p>
+                    </div>
+
+                    <!-- Orbit Card 3: FlowForge AI -->
+                    <div class="pointer-events-auto absolute top-10 right-4 sm:right-16 frosted-glass rounded-2xl p-4 w-44 sm:w-52 float-b z-20">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center text-[10px] font-bold"><i class="fas fa-diagram-project"></i></span>
+                            <span class="font-bold text-xs">FlowForge AI</span>
+                        </div>
+                        <p class="text-[11px] text-muted">Visual drag-and-drop multi-LLM workflow builder.</p>
+                    </div>
+
+                    <!-- Orbit Card 4: Dark Contrast Card -->
+                    <div class="pointer-events-auto hidden sm:block absolute bottom-4 right-16 rounded-2xl p-4 w-48 bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-xl float-a z-20">
+                        <span class="font-mono text-[10px] opacity-60 block">ARCHITECTURE</span>
+                        <span class="font-bold text-xs block mt-0.5">Full-Stack AI & Sec</span>
+                        <span class="text-[10px] text-emerald-400 dark:text-emerald-600 font-mono mt-1 block">● Open for Collaboration</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Capabilities Strip -->
+            <div class="mt-8 pt-6 border-t border-theme flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+                <div class="flex items-center gap-3">
+                    <div class="flex -space-x-2">
+                        <span class="w-7 h-7 rounded-full btn-primary flex items-center justify-center text-[10px] font-bold">Py</span>
+                        <span class="w-7 h-7 rounded-full bg-zinc-700 text-white flex items-center justify-center text-[10px] font-bold">AI</span>
+                        <span class="w-7 h-7 rounded-full bg-zinc-500 text-white flex items-center justify-center text-[10px] font-bold">3D</span>
+                    </div>
+                    <span>Engineered with <strong class="text-current">Python, FastAPI, React, Three.js & Kali Linux</strong></span>
+                </div>
+                <div class="font-medium">
+                    Less bloat. <span class="text-muted">More precision.</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SECTION 2: CORE CAPABILITIES BENTO GRID                        -->
+    <!-- ============================================================== -->
+    <section id="capabilities" class="py-16 px-4 sm:px-8 section-alt">
+        <div class="max-w-6xl mx-auto space-y-10">
+            <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-muted">Core Disciplines</span>
+                <h2 class="font-serif text-4xl sm:text-5xl mt-1">Engineering Pillars</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="clean-card rounded-3xl p-7 space-y-3">
+                    <div class="w-10 h-10 rounded-2xl section-alt flex items-center justify-center text-sm font-bold">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Applied AI & RAG Systems</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        End-to-end retrieval pipelines using LangChain, FAISS vector stores, TF-IDF sparse matrices, and sub-15ms FastAPI inference endpoints.
+                    </p>
+                </div>
+
+                <div class="clean-card rounded-3xl p-7 space-y-3">
+                    <div class="w-10 h-10 rounded-2xl section-alt flex items-center justify-center text-sm font-bold">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Cybersecurity & AppSec</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Cryptographic utilities, JWT inspection, entropy-based password auditing, and hands-on vulnerability analysis in Linux environments.
+                    </p>
+                </div>
+
+                <div class="clean-card rounded-3xl p-7 space-y-3">
+                    <div class="w-10 h-10 rounded-2xl section-alt flex items-center justify-center text-sm font-bold">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Interactive 3D & Full-Stack</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Responsive React & JavaScript interfaces paired with Three.js WebGL graphics, visual node editors, and clean RESTful backends.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SECTION 3: FLAGSHIP SYSTEMS                                    -->
+    <!-- ============================================================== -->
+    <section id="flagships" class="py-20 px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-muted">Selected Architecture</span>
+                    <h2 class="font-serif text-4xl sm:text-6xl mt-1">Flagship Systems</h2>
+                </div>
+                <p class="text-sm text-muted max-w-md">Production-grade applications combining machine learning accuracy, defensive security, and low-latency APIs.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Flagship 1 -->
+                <div class="clean-card rounded-3xl p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full section-alt font-mono text-[11px] font-semibold">CYBERSECURITY</span>
+                            <span class="font-mono text-xs text-muted">01</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">ARCANUM Security Toolkit</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Multi-module security suite featuring real-time password entropy auditing, cryptographic hash generators, classical/modern cipher labs, JWT token decoding, and an integrated AI security advisor.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-theme text-xs">
+                        <span class="font-mono text-muted">JavaScript • WebCrypto • AppSec</span>
+                        <a href="https://github.com/RohitSharma13920" target="_blank" class="font-bold hover:underline">View Source ↗</a>
+                    </div>
+                </div>
+
+                <!-- Flagship 2 -->
+                <div class="clean-card rounded-3xl p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full section-alt font-mono text-[11px] font-semibold">AI WORKFLOWS</span>
+                            <span class="font-mono text-xs text-muted">02</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">FlowForge Visual AI Builder</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Node-based drag-and-drop AI workflow automation studio built with React and JavaScript, enabling custom multi-model prompt chaining and API orchestration.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-theme text-xs">
+                        <span class="font-mono text-muted">React • JavaScript • Multi-LLM Nodes</span>
+                        <a href="https://github.com/RohitSharma13920" target="_blank" class="font-bold hover:underline">View Source ↗</a>
+                    </div>
+                </div>
+
+                <!-- Flagship 3 -->
+                <div class="clean-card rounded-3xl p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full section-alt font-mono text-[11px] font-semibold">GENERATIVE AI</span>
+                            <span class="font-mono text-xs text-muted">03</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Document RAG Knowledge Engine</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Retrieval-Augmented Generation system built with Python, LangChain, FAISS vector search, and Gemini API with LangSmith observability tracing for grounded multi-document Q&A.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-theme text-xs">
+                        <span class="font-mono text-muted">Python • FAISS • LangChain • Streamlit</span>
+                        <a href="https://github.com/RohitSharma13920" target="_blank" class="font-bold hover:underline">View Source ↗</a>
+                    </div>
+                </div>
+
+                <!-- Flagship 4 -->
+                <div class="clean-card rounded-3xl p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full section-alt font-mono text-[11px] font-semibold">NLP • 91.53% ACC</span>
+                            <span class="font-mono text-xs text-muted">04</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">CineScope Sentiment Studio</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            High-throughput NLP pipeline converting 50,000-sample textual corpora into 1-2 N-Gram sparse TF-IDF tensors, serving real-time sentiment predictions in 11.4ms via async FastAPI.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-theme text-xs">
+                        <span class="font-mono text-muted">Scikit-Learn • FastAPI • Uvicorn</span>
+                        <a href="https://github.com/RohitSharma13920/movie-sentiment-studio" target="_blank" class="font-bold hover:underline">View Source ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SECTION 4: FILTERABLE PROJECT VAULT (16+ PROJECTS)             -->
+    <!-- ============================================================== -->
+    <section id="project-vault" class="py-20 px-4 sm:px-8 section-alt">
+        <div class="max-w-6xl mx-auto space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-muted">Repository Archive</span>
+                    <h2 class="font-serif text-4xl sm:text-6xl mt-1">Project Vault</h2>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                    <button onclick="filterProjects('all', this)" class="filter-btn px-4 py-2 rounded-full btn-primary transition">All (16)</button>
+                    <button onclick="filterProjects('ai', this)" class="filter-btn px-4 py-2 rounded-full btn-secondary transition">AI & ML</button>
+                    <button onclick="filterProjects('security', this)" class="filter-btn px-4 py-2 rounded-full btn-secondary transition">Cybersecurity</button>
+                    <button onclick="filterProjects('web', this)" class="filter-btn px-4 py-2 rounded-full btn-secondary transition">Interactive Web</button>
+                </div>
+            </div>
+
+            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SECTION 5: INTERACTIVE NEURAL SANDBOX & CLI SHELL              -->
+    <!-- ============================================================== -->
+    <section id="neural-lab" class="py-20 px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Left: Live ML Inference Sandbox -->
+            <div class="clean-card rounded-3xl p-8 space-y-5">
+                <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs uppercase tracking-wider text-muted">Live Telemetry</span>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-semibold">● FastAPI Ready</span>
+                </div>
+                <h3 class="font-serif text-3xl">Neural Inference Lab</h3>
+                <p class="text-xs text-muted">Test real-time sentiment vectorization across 50,000 N-Gram dimensions.</p>
+
+                <div class="space-y-3">
+                    <input type="text" id="sandbox-text" value="Clean architecture with remarkably fast inference speed!" class="w-full section-alt border border-theme rounded-2xl px-4 py-3 text-xs sm:text-sm focus:outline-none">
+                    <button onclick="injectPipelineSandbox()" class="w-full py-3 rounded-full btn-primary text-xs font-semibold">
+                        Run Vector Inference →
+                    </button>
+                </div>
+
+                <div id="pipeline-telemetry-text" class="p-4 rounded-2xl section-alt font-mono text-xs text-muted">
+                    > Standing by for text tensor input...
+                </div>
+            </div>
+
+            <!-- Right: Interactive CLI Terminal -->
+            <div id="terminal" class="rounded-3xl bg-zinc-950 text-white p-8 flex flex-col justify-between space-y-5 shadow-xl border border-white/10">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                        <span class="ml-2 font-mono text-xs text-zinc-400">rohit@studio:~</span>
+                    </div>
+                    <span class="font-mono text-[10px] text-zinc-400">ZSH SHELL</span>
+                </div>
+
+                <div class="font-mono text-xs space-y-2.5 flex-1 min-h-[160px] text-zinc-300">
+                    <p class="text-zinc-500"># Type: whoami, projects, security, skills, theme, clear</p>
+                    <div id="terminal-history" class="space-y-2"></div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <span class="text-emerald-400 font-bold">$</span>
+                        <input type="text" id="term-input" autocomplete="off" placeholder="enter command..." onkeydown="handleTerminalCommand(event)" class="bg-transparent text-white font-mono focus:outline-none w-full text-xs">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- FOOTER / CONNECT                                               -->
+    <!-- ============================================================== -->
+    <footer id="contact" class="py-16 px-4 sm:px-8 border-t border-theme">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <h2 class="font-serif text-3xl sm:text-4xl">Let’s build something remarkable.</h2>
+                <p class="text-xs text-muted mt-1">© 2026 Rohit Sharma • AI Systems, Cybersecurity & Full-Stack Engineering.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="mailto:rohitsharma.dev@gmail.com" class="px-6 py-3 rounded-full btn-primary text-xs font-semibold">
+                    Email Me
+                </a>
+                <a href="https://github.com/RohitSharma13920" target="_blank" class="px-6 py-3 rounded-full btn-secondary text-xs font-semibold">
+                    GitHub (@RohitSharma13920)
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================== -->
+    <!-- JAVASCRIPT: DUAL THEME ENGINE + 3D SPHERE + PROJECT VAULT      -->
+    <!-- ============================================================== -->
+    <script>
+        // 1. LIGHT / DARK THEME TOGGLE WITH PERSISTENCE
+        let sphereMaterial = null;
+
+        function applyTheme(isDark) {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+
+            if (isDark) {
+                html.classList.add('dark');
+                icon.className = 'fas fa-sun text-amber-400';
+                label.textContent = 'Light';
+                if (sphereMaterial) {
+                    sphereMaterial.color.setHex(0xffffff);
+                    sphereMaterial.opacity = 0.14;
+                }
+            } else {
+                html.classList.remove('dark');
+                icon.className = 'fas fa-moon';
+                label.textContent = 'Dark';
+                if (sphereMaterial) {
+                    sphereMaterial.color.setHex(0x111111);
+                    sphereMaterial.opacity = 0.09;
+                }
+            }
+            localStorage.setItem('rohit_portfolio_theme', isDark ? 'dark' : 'light');
+        }
+
+        function toggleTheme() {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            applyTheme(!isCurrentlyDark);
+        }
+
+        // Load saved theme on boot
+        (function initTheme() {
+            const saved = localStorage.getItem('rohit_portfolio_theme');
+            if (saved === 'dark') applyTheme(true);
+        })();
+
+        // 2. PROJECT VAULT DATA (16 Projects, Zero Degree/College Info)
+        const vaultProjects = [
+            { name: "ARCANUM Toolkit", cat: "security", desc: "Cryptographic hash, cipher, JWT & password entropy suite.", repo: "https://github.com/RohitSharma13920" },
+            { name: "KeyGuard Analyzer", cat: "security", desc: "Real-time password strength & breach-pattern auditor.", repo: "https://github.com/RohitSharma13920/keyguard-password-analyzer" },
+            { name: "FlowForge AI Builder", cat: "ai", desc: "Visual drag-and-drop multi-LLM workflow automation studio.", repo: "https://github.com/RohitSharma13920" },
+            { name: "Document RAG Chatbot", cat: "ai", desc: "LangChain + FAISS + Gemini RAG system with LangSmith tracing.", repo: "https://github.com/RohitSharma13920" },
+            { name: "MARIA Assistant", cat: "ai", desc: "Multimodal desktop AI assistant built with Python, Flask & spaCy.", repo: "https://github.com/RohitSharma13920" },
+            { name: "CineScope AI", cat: "ai", desc: "50k TF-IDF N-Gram sentiment engine with sub-15ms FastAPI.", repo: "https://github.com/RohitSharma13920/movie-sentiment-studio" },
+            { name: "CustomerIQ AI", cat: "ai", desc: "RFM feature engineering & K-Means customer segmentation.", repo: "https://github.com/RohitSharma13920" },
+            { name: "PetVision AI", cat: "ai", desc: "Deep Learning CNN image classification web application.", repo: "https://github.com/RohitSharma13920/PetVision-AI" },
+            { name: "Heart Disease CDSS", cat: "ai", desc: "Clinical decision support predictive diagnostic engine.", repo: "https://github.com/RohitSharma13920/heart-disease-cdss" },
+            { name: "Titanic Unsupervised", cat: "ai", desc: "Unsupervised clustering & interactive analytics gallery.", repo: "https://github.com/RohitSharma13920" },
+            { name: "AI Intelligence Hub", cat: "ai", desc: "Centralized telemetry & model benchmarking dashboard.", repo: "https://github.com/RohitSharma13920/ai-intelligence-hub" },
+            { name: "GeoMall 3D", cat: "web", desc: "Interactive 3D spatial web experience.", repo: "https://github.com/RohitSharma13920/geomall-3d" },
+            { name: "Live Markdown Editor", cat: "web", desc: "Real-time split-pane Markdown & HTML syntax previewer.", repo: "https://github.com/RohitSharma13920/live-markdown-editor" },
+            { name: "Expense Tracker Pro", cat: "web", desc: "Interactive financial ledger with dynamic state persistence.", repo: "https://github.com/RohitSharma13920/expense-tracker-app" },
+            { name: "Vanilla Web Suite", cat: "web", desc: "Collection of interactive DOM, Canvas & UI micro-apps.", repo: "https://github.com/RohitSharma13920/vanillawebprojects-master" },
+            { name: "50 Days UI Pack", cat: "web", desc: "Motion-driven frontend components & micro-interactions.", repo: "https://github.com/RohitSharma13920" }
+        ];
+
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projects-grid');
+            const list = filter === 'all' ? vaultProjects : vaultProjects.filter(p => p.cat === filter);
+            grid.innerHTML = list.map(p => `
+                <div class="clean-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full section-alt font-mono text-[10px] font-semibold uppercase">${p.cat}</span>
+                        <h3 class="font-bold text-base">${p.name}</h3>
+                        <p class="text-xs text-muted leading-relaxed">${p.desc}</p>
+                    </div>
+                    <a href="${p.repo}" target="_blank" class="text-xs font-semibold hover:underline inline-flex items-center gap-1 pt-2 border-t border-theme">
+                        View Repository <span>↗</span>
+                    </a>
+                </div>
+            `).join('');
+        }
+        renderProjects('all');
+
+        function filterProjects(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.className = "filter-btn px-4 py-2 rounded-full btn-secondary transition";
+            });
+            btn.className = "filter-btn px-4 py-2 rounded-full btn-primary transition";
+            renderProjects(cat);
+        }
+
+        // 3. Interactive 3D Parallax on Hero Orbit Ring
+        const orbitRing = document.getElementById('orbit-ring');
+        window.addEventListener('mousemove', (e) => {
+            if (!orbitRing) return;
+            const x = (e.clientX / window.innerWidth - 0.5) * 14;
+            const y = (e.clientY / window.innerHeight - 0.5) * -14;
+            orbitRing.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+
+        // 4. Three.js Wireframe Torus Knot (Adapts to Light & Dark Mode)
+        (function initMinimal3D() {
+            if (typeof THREE === 'undefined') return;
+            const canvas = document.getElementById('ambient-3d-sphere');
+            if (!canvas) return;
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+            camera.position.z = 5.5;
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const geo = new THREE.TorusKnotGeometry(1.45, 0.42, 120, 16);
+            sphereMaterial = new THREE.MeshBasicMaterial({
+                color: isDark ? 0xffffff : 0x111111,
+                wireframe: true,
+                transparent: true,
+                opacity: isDark ? 0.14 : 0.09
+            });
+            const mesh = new THREE.Mesh(geo, sphereMaterial);
+            scene.add(mesh);
+
+            function animate() {
+                requestAnimationFrame(animate);
+                mesh.rotation.x += 0.003;
+                mesh.rotation.y += 0.004;
+                renderer.render(scene, camera);
+            }
+            animate();
+        })();
+
+        // 5. Share, Sandbox, CLI & AI Assistant
+        function copyPortfolioLink() {
+            navigator.clipboard.writeText(window.location.href.split('#')[0]).catch(() => {});
+            const toast = document.getElementById('share-toast');
+            toast.classList.remove('-translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('-translate-y-24', 'opacity-0'), 2400);
+        }
+
+        function injectPipelineSandbox() {
+            const val = document.getElementById('sandbox-text').value.trim();
+            if (!val) return;
+            const out = document.getElementById('pipeline-telemetry-text');
+            out.textContent = `> Transforming "${val.slice(0, 38)}..." across 50k N-Grams...`;
+            setTimeout(() => {
+                out.innerHTML = `<strong class="text-emerald-600 dark:text-emerald-400">> Result: POSITIVE (97.4% Confidence) • Latency: 11.2ms</strong>`;
+            }, 400);
+        }
+
+        function handleTerminalCommand(e) {
+            if (e.key !== 'Enter') return;
+            const input = document.getElementById('term-input');
+            const history = document.getElementById('terminal-history');
+            const cmd = input.value.trim().toLowerCase();
+            if (!cmd) return;
+            if (cmd === 'clear') { history.innerHTML = ''; input.value = ''; return; }
+            if (cmd === 'theme') {
+                toggleTheme();
+                history.innerHTML += `<div><span class="text-emerald-400">$</span> theme<div class="text-zinc-400 pl-3 mt-0.5">Switched theme mode!</div></div>`;
+                input.value = '';
+                return;
+            }
+
+            const responses = {
+                whoami: 'Rohit Sharma — AI Systems, Cybersecurity & Full-Stack Engineer',
+                projects: 'ARCANUM Security Suite, FlowForge AI Builder, RAG Chatbot, CineScope AI, CustomerIQ + 16 Repos',
+                security: 'Kali Linux • Pentesting • Buffer Overflow • Hash Cracking • Cryptographic & JWT Auditing',
+                skills: 'Python, FastAPI, LangChain, FAISS, Scikit-Learn, Three.js, React, Docker, Git'
+            };
+            const reply = responses[cmd] || `Command not found: "${cmd}". Try: whoami, projects, security, skills, theme, clear`;
+            history.innerHTML += `<div><span class="text-emerald-400">$</span> ${input.value}<div class="text-zinc-400 pl-3 mt-0.5">${reply}</div></div>`;
+            input.value = '';
+        }
+
+        function toggleAIBrief() {
+            const m = document.getElementById('ai-brief-modal');
+            m.classList.toggle('hidden');
+            m.classList.toggle('flex');
+        }
+
+        function quickAsk(topic) {
+            const answers = {
+                flagships: 'Rohit engineered **ARCANUM** (security toolkit), **FlowForge** (visual AI workflow builder), **Document RAG Chatbot**, and **CineScope AI**.',
+                security: 'Focused on **AppSec & Offensive Security**: JWT decoding, password entropy analysis, hash cracking, and Linux exploitation labs.',
+                stack: 'Core stack includes **Python, FastAPI, LangChain, FAISS, React, Three.js, Docker**, and **Git**.'
+            };
+            appendMsg('user', `Tell me about ${topic}`);
+            setTimeout(() => appendMsg('ai', answers[topic]), 300);
+        }
+
+        function submitAIQuestion(e) {
+            e.preventDefault();
+            const inp = document.getElementById('ai-input');
+            if (!inp.value.trim()) return;
+            appendMsg('user', inp.value);
+            inp.value = '';
+            setTimeout(() => appendMsg('ai', 'Rohit builds end-to-end AI pipelines, cybersecurity suites, and 3D interactive web apps. Use the Project Vault filter to explore all 16 repositories!'), 350);
+        }
+
+        function appendMsg(who, text) {
+            const body = document.getElementById('ai-chat-body');
+            if (who === 'user') {
+                body.innerHTML += `<div class="text-right"><span class="inline-block px-3.5 py-2 rounded-2xl rounded-tr-none btn-primary font-medium">${text}</span></div>`;
+            } else {
+                body.innerHTML += `<div class="p-3 rounded-2xl rounded-tl-none section-alt leading-relaxed">${text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>`;
+            }
+            body.scrollTop = body.scrollHeight;
+        }
+    </script>
+</body>
+</html>
